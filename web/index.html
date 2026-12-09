@@ -3,35 +3,164 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Control Remoto HW-364A</title>
+  <title>t3nshi · HW-364A</title>
   <style>
-    body{font-family:system-ui,sans-serif;background:#0f172a;color:#f8fafc;margin:0;padding:18px}
-    .card{max-width:460px;margin:auto;background:#1e293b;border:1px solid #334155;border-radius:12px;padding:18px}
-    h1{font-size:19px;margin:0 0 12px}
-    label{display:block;font-size:12px;color:#94a3b8;margin-top:10px}
-    input{width:100%;box-sizing:border-box;padding:9px;margin-top:4px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff}
-    .row{display:flex;gap:8px;margin-top:8px}
-    button{flex:1;padding:10px;border:0;border-radius:8px;font-weight:700;cursor:pointer;color:#fff;background:#2563eb}
-    button.send{background:#16a34a;flex:0 0 auto;padding:10px 16px}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-    .status{margin-top:12px;font-size:12px;color:#cbd5e1;min-height:18px}
+    :root {
+      --bg: #07090d;
+      --surface: #0e1219;
+      --surface-2: #141923;
+      --border: #1f2736;
+      --text: #eef2f7;
+      --muted: #7c879c;
+      --accent: #7c5cff;
+      --accent-soft: rgba(124, 92, 255, 0.14);
+      --ok: #22c55e;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: radial-gradient(circle at top, #131826 0%, var(--bg) 62%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .panel {
+      width: 100%;
+      max-width: 430px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+    }
+    .badge {
+      font-size: 11px;
+      color: #b8a8ff;
+      background: var(--accent-soft);
+      border: 1px solid rgba(124, 92, 255, 0.35);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+    input {
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    input:focus {
+      border-color: var(--accent);
+    }
+    .msg-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .msg-row input {
+      margin-top: 0;
+      flex: 1;
+    }
+    button {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    button:hover {
+      border-color: #33415c;
+      background: #1a2130;
+    }
+    button:active {
+      transform: scale(0.98);
+    }
+    .btn-send {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      padding: 10px 15px;
+    }
+    .btn-send:hover {
+      background: #6b48ff;
+      border-color: #6b48ff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .grid .full {
+      grid-column: span 2;
+    }
+    .status {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 18px;
+      line-height: 1.4;
+    }
+    .ok { color: var(--ok); }
+    .err { color: var(--danger); }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Naruto & Alerta Remota (HW-364A)</h1>
-    <label>URL de Render (sin barra al final)</label>
-    <input id="apiUrl" type="url" placeholder="https://t3esp826.onrender.com" />
-    <label>Token (CMD_TOKEN)</label>
-    <input id="token" type="password" placeholder="Clave configurada en Render" />
-
-    <label>Enviar mensaje / alerta a la OLED</label>
-    <div class="row">
-      <input id="alertText" type="text" maxlength="60" placeholder="Ej: ¡Revisar puerta!" style="margin-top:0" />
-      <button class="send" onclick="sendAlert()">Enviar</button>
+  <div class="panel">
+    <div class="top">
+      <span class="title">NARUTO · OLED VERTICAL</span>
+      <span class="badge">HW-364A</span>
     </div>
 
-    <label>Gestos de Naruto</label>
+    <label>Servidor Render (opcional si ya es t3esp826)</label>
+    <input id="apiUrl" type="text" value="https://t3esp826.onrender.com" placeholder="https://t3esp826.onrender.com" />
+
+    <label>Token de acceso</label>
+    <input id="token" type="password" placeholder="Tu CMD_TOKEN" />
+
+    <label>Mensaje para repetir en la OLED</label>
+    <div class="msg-row">
+      <input id="alertText" type="text" maxlength="65" placeholder="Escribe un mensaje..." />
+      <button class="btn-send" onclick="sendAlert()">Enviar</button>
+    </div>
+
+    <label>Gestos</label>
     <div class="grid">
       <button onclick="sendGesture('happy')">Feliz</button>
       <button onclick="sendGesture('excited')">Emocionado</button>
@@ -39,27 +168,38 @@
       <button onclick="sendGesture('scared')">Asustado</button>
       <button onclick="sendGesture('sleepy')">Con sueño</button>
       <button onclick="sendGesture('angry')">Enojado</button>
-      <button onclick="sendGesture('surprise')" style="grid-column:span 2">Sorpresa</button>
+      <button class="full" onclick="sendGesture('surprise')">Sorpresa</button>
     </div>
-    <div id="status" class="status"></div>
+
+    <div id="status" class="status">Listo para enviar comandos.</div>
   </div>
 
   <script>
+    const DEFAULT_URL = "https://t3esp826.onrender.com";
     const apiInput = document.getElementById("apiUrl");
     const tokInput = document.getElementById("token");
     const statusEl = document.getElementById("status");
 
-    apiInput.value = localStorage.getItem("hw_api") || "";
+    apiInput.value = localStorage.getItem("hw_api") || DEFAULT_URL;
     tokInput.value = localStorage.getItem("hw_tok") || "";
 
     apiInput.addEventListener("change", () => localStorage.setItem("hw_api", apiInput.value.trim()));
     tokInput.addEventListener("change", () => localStorage.setItem("hw_tok", tokInput.value));
 
+    function resolveBaseUrl() {
+      let raw = (apiInput.value || DEFAULT_URL).trim().replace(/\/+$/, "");
+      if (!raw) raw = DEFAULT_URL;
+      if (!raw.startsWith("http://") && !raw.startsWith("https://")) {
+        raw = raw.includes(".") ? `https://${raw}` : `https://${raw}.onrender.com`;
+      }
+      return raw;
+    }
+
     async function postCmd(type, value) {
-      const base = apiInput.value.trim().replace(/\/+$/, "");
+      const base = resolveBaseUrl();
       const token = tokInput.value;
-      if (!base || !token) {
-        statusEl.textContent = "Falta URL de Render o Token.";
+      if (!token) {
+        statusEl.innerHTML = '<span class="err">Ingresa el token primero.</span>';
         return;
       }
       statusEl.textContent = "Enviando...";
@@ -70,14 +210,20 @@
           body: JSON.stringify({ token, type, value })
         });
         const data = await res.json();
-        statusEl.textContent = data.ok ? `Enviado (#${data.cmd.id}): ${type} -> ${value}` : `Error: ${data.error}`;
+        if (data.ok) {
+          const origin = data.cmd.country ? ` · Origen: ${data.cmd.country}` : "";
+          statusEl.innerHTML = `<span class="ok">Enviado #${data.cmd.id}</span> (${type}: ${value})${origin}`;
+        } else {
+          statusEl.innerHTML = `<span class="err">Error: ${data.error || "rechazado"}</span>`;
+        }
       } catch (e) {
-        statusEl.textContent = "Error de red al conectar con Render.";
+        statusEl.innerHTML = '<span class="err">Error de red al conectar con Render.</span>';
       }
     }
 
     function sendAlert() {
-      const txt = document.getElementById("alertText").value.trim();
+      const input = document.getElementById("alertText");
+      const txt = input.value.trim();
       if (!txt) return;
       postCmd("alert", txt);
     }
