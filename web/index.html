@@ -6,13 +6,14 @@
   <title>t3nshi · HW-364A</title>
   <style>
     :root {
-      --bg: #07090d;
-      --surface: #0e1219;
-      --surface-2: #141923;
-      --border: #1f2736;
+      --bg: #06080c;
+      --surface: #0d1118;
+      --surface-2: #131924;
+      --border: #1d2636;
       --text: #eef2f7;
-      --muted: #7c879c;
+      --muted: #768298;
       --accent: #7c5cff;
+      --accent-hover: #6946ff;
       --accent-soft: rgba(124, 92, 255, 0.14);
       --ok: #22c55e;
       --danger: #ef4444;
@@ -24,18 +25,18 @@
       display: grid;
       place-items: center;
       padding: 18px;
-      background: radial-gradient(circle at top, #131826 0%, var(--bg) 62%);
+      background: radial-gradient(circle at 50% 0%, #141a29 0%, var(--bg) 65%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     .panel {
       width: 100%;
-      max-width: 430px;
+      max-width: 420px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
     }
     .top {
       display: flex;
@@ -46,13 +47,13 @@
       border-bottom: 1px solid var(--border);
     }
     .title {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.8px;
     }
     .badge {
       font-size: 11px;
-      color: #b8a8ff;
+      color: #b9aaff;
       background: var(--accent-soft);
       border: 1px solid rgba(124, 92, 255, 0.35);
       padding: 4px 9px;
@@ -62,7 +63,7 @@
       display: block;
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.7px;
       color: var(--muted);
       margin-top: 12px;
     }
@@ -102,8 +103,8 @@
       transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
     }
     button:hover {
-      border-color: #33415c;
-      background: #1a2130;
+      border-color: #32415c;
+      background: #192130;
     }
     button:active {
       transform: scale(0.98);
@@ -113,11 +114,11 @@
       border-color: var(--accent);
       color: #fff;
       font-weight: 600;
-      padding: 10px 15px;
+      padding: 10px 16px;
     }
     .btn-send:hover {
-      background: #6b48ff;
-      border-color: #6b48ff;
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
     }
     .grid {
       display: grid;
@@ -135,7 +136,6 @@
       font-size: 12px;
       color: var(--muted);
       min-height: 18px;
-      line-height: 1.4;
     }
     .ok { color: var(--ok); }
     .err { color: var(--danger); }
@@ -144,11 +144,11 @@
 <body>
   <div class="panel">
     <div class="top">
-      <span class="title">NARUTO · OLED VERTICAL</span>
+      <span class="title">NARUTO · OLED</span>
       <span class="badge">HW-364A</span>
     </div>
 
-    <label>Servidor Render (opcional si ya es t3esp826)</label>
+    <label>Servidor Render</label>
     <input id="apiUrl" type="text" value="https://t3esp826.onrender.com" placeholder="https://t3esp826.onrender.com" />
 
     <label>Token de acceso</label>
@@ -171,7 +171,7 @@
       <button class="full" onclick="sendGesture('surprise')">Sorpresa</button>
     </div>
 
-    <div id="status" class="status">Listo para enviar comandos.</div>
+    <div id="status" class="status">Listo.</div>
   </div>
 
   <script>
@@ -211,8 +211,7 @@
         });
         const data = await res.json();
         if (data.ok) {
-          const origin = data.cmd.country ? ` · Origen: ${data.cmd.country}` : "";
-          statusEl.innerHTML = `<span class="ok">Enviado #${data.cmd.id}</span> (${type}: ${value})${origin}`;
+          statusEl.innerHTML = `<span class="ok">Enviado #${data.cmd.id}</span> (${type})`;
         } else {
           statusEl.innerHTML = `<span class="err">Error: ${data.error || "rechazado"}</span>`;
         }
